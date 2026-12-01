@@ -2,135 +2,134 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flashcards de inglês</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural do Grupo</title>
+<meta name="description" content="Avisos e necessidades do nosso grupo.">
 <style>
-:root{--bg:#f4f6f9;--ink:#1b2430;--mute:#5b6675;--card:#ffffff;--line:#d5dbe4;--accent:#2f6fed;--accent-ink:#ffffff;--ok:#1e8e5a;--again:#b45f06;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10151d;--ink:#e8edf4;--mute:#9aa6b6;--card:#1a212c;--line:#2d3745;--accent:#6e9bff;--accent-ink:#10151d;--ok:#4cc38a;--again:#f0a04b}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#10151d;--ink:#e8edf4;--mute:#9aa6b6;--card:#1a212c;--line:#2d3745;--accent:#6e9bff;--accent-ink:#10151d;--ok:#4cc38a;--again:#f0a04b}
+:root{--bg:#eef2f7;--card:#fff;--tx:#14213d;--mut:#5c677d;--bd:#d5dce8;--av:#b45309;--ne:#0f766e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#18223a;--tx:#e8edf7;--mut:#9aa6bd;--bd:#2a3654;--av:#fbbf24;--ne:#5eead4;color-scheme:dark}}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
-main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 18px}
-.decks{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.decks button,.act button,.tool button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px}
-.decks button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:.95rem;margin-bottom:14px}
-.scene{perspective:1100px}
-.card{position:relative;width:100%;min-height:260px;cursor:pointer;transform-style:preserve-3d;transition:transform .45s;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left}
-.card.flip{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.back{transform:rotateY(180deg);border-color:var(--accent)}
-.en{font-size:1.9rem;font-weight:700;overflow-wrap:anywhere}
-.pt{font-size:1.4rem;font-weight:700;margin-bottom:10px}
-.ex{color:var(--mute);font-size:1.05rem;margin:0}
-.hint{color:var(--mute);font-size:.9rem;margin-top:14px}
-.act{display:flex;gap:10px;margin-top:16px}
-.act button{flex:1;font-weight:700}
-.act .again{border-color:var(--again);color:var(--again)}
-.act .ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.act button:disabled{opacity:.45;cursor:default}
-.tool{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tool button{font-size:.95rem}
-.done{text-align:center;padding:36px 20px;background:var(--card);border:1.5px solid var(--line);border-radius:16px}
-.done h2{margin:0 0 8px}
-button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:660px;margin:0 auto;padding:28px 16px 56px}
+h1{font:800 2rem/1.1 system-ui,sans-serif;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;font-family:system-ui,sans-serif}
+.novo{display:inline-block;font:700 .95rem system-ui,sans-serif;text-decoration:none;background:var(--tx);color:var(--bg);border-radius:10px;padding:10px 16px;margin-bottom:20px}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tabs button{font:600 .9rem system-ui,sans-serif;cursor:pointer;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:7px 15px}
+.tabs button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.item{background:var(--card);border:1px solid var(--bd);border-left-width:6px;border-radius:8px;padding:14px 16px;margin-bottom:12px}
+.item.aviso{border-left-color:var(--av)}
+.item.necessidade{border-left-color:var(--ne)}
+.item h2{font:700 1.15rem/1.3 system-ui,sans-serif;margin:0 0 4px}
+.item p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font:.85rem system-ui,sans-serif;color:var(--mut)}
+.kind{font-weight:700}
+.aviso .kind{color:var(--av)}.necessidade .kind{color:var(--ne)}
+.vazio{color:var(--mut);font-family:system-ui,sans-serif;padding:20px 0}
 </style>
 </head>
 <body>
 <main>
-<h1>Flashcards de inglês</h1>
-<p class="sub">Toque no cartão para virar. Marque “Sei” ou “Revisar”.</p>
-<div class="decks" id="decks"></div>
-<div class="bar"><i id="bar"></i></div>
-<div class="meta"><span id="pos"></span><span id="score"></span></div>
-<div id="stage"></div>
-<div class="tool">
-<button id="shuf">Embaralhar</button>
-<button id="rev">Só os que preciso revisar</button>
-<button id="rst">Recomeçar</button>
+<h1>Mural do Grupo</h1>
+<p class="sub">Avisos e necessidades do nosso grupo.</p>
+<a class="novo" id="novo" href="#" target="_blank" rel="noopener" hidden>Publicar um aviso</a>
+<div class="tabs" id="tabs">
+  <button data-f="todos" class="on">Todos</button>
+  <button data-f="aviso">Avisos</button>
+  <button data-f="necessidade">Necessidades</button>
 </div>
+<div id="lista"><div class="vazio">Carregando…</div></div>
 </main>
+
 <script>
-var DECKS={
-"LaGuardia":[
-["shortly after","logo depois","It landed shortly after midnight."],
-["to collide with","colidir com, bater em","It collided with a firefighting vehicle."],
-["tarmac","pista de asfalto do aeroporto","The truck was on the tarmac."],
-["on board","a bordo","Another plane had an issue on board."],
-["odour","cheiro, odor","The plane reported an issue with odour."],
-["to clear (someone to do something)","autorizar, liberar","Controllers had cleared both to cross the runway."],
-["to cross the runway","atravessar a pista de pouso","The fire truck was cleared to cross the runway."],
-["ongoing","em andamento","The inquiry was ongoing."],
-["inquiry","investigação oficial","The inquiry would include interviews."],
-["on duty","de plantão, em serviço","The two controllers on duty Sunday night."],
-["to determine what went wrong","descobrir o que deu errado","The NTSB is investigating to determine what went wrong."],
-["to release details","divulgar detalhes","Investigators released details from the final minutes."],
-["cockpit voice recordings","gravações de voz da cabine de comando","They released the cockpit voice recordings."],
-["staff member","funcionário, membro da equipe","A staff member can be heard saying “Stop!”"],
-["immediately responded","respondeu imediatamente","Authorities immediately responded to the crash."],
-["to take place","acontecer, ocorrer","The collision took place on the tarmac."]
-],
-"Weight-loss drugs":[
-["drugs","remédios, medicamentos","What you need to know before taking weight-loss drugs."],
-["weight loss","perda de peso","Weight-loss drugs are popular."],
-["quick fix","solução rápida e fácil","They are not a quick fix solution."],
-["keep the pounds off","manter o peso perdido","She hopes to keep the pounds off."],
-["long term","longo prazo","The effects in the long term are not clear."],
-["obesity","obesidade","She has lived with obesity for most of her life."],
-["numerous","vários, muitos","She tried numerous diets."],
-["came back","voltou","Unfortunately, the weight always came back."],
-["stone","unidade britânica de peso (≈ 6,35 kg)","She lost almost eight stone."],
-["all of a sudden","de repente","All of a sudden I wasn’t thinking about food."],
-["anymore","não mais","I’m not hungry anymore."],
-["energy","energia","I’ve just got more energy."],
-["freedom","liberdade","It gave me a new freedom in life."],
-["accessing","tendo acesso a","Millions of people are accessing these medications."],
-["medications","medicamentos","They are taking new medications."],
-["better known by","mais conhecido por","It is better known by its brand name."],
-["jabs","injeções (inglês britânico)","Pills rather than the current jabs."],
-["pills","comprimidos","New drugs will include pills."],
-["new era","nova era","These drugs are opening up a new era."],
-["mitigatable","que pode ser atenuado ou controlado","Obesity is now a mitigatable issue."],
-["the closest thing to miracle drugs","o mais próximo de remédios milagrosos","They are the closest thing I’ve seen to miracle drugs."],
-["to warn","alertar","Academics warn that we risk losing sight of the need for change."],
-["to lose sight of","perder de vista, esquecer","We risk losing sight of the need for behavioural change."],
-["behavioural change","mudança de comportamento","Behavioural change is still needed."],
-["regained","recuperado, ganho de volta","Weight is regained quickly when people stop."]
-]};
-var deckName="LaGuardia",queue=[],idx=0,known=0,again=[],flipped=false;
-var $=function(i){return document.getElementById(i)};
-function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function start(list){queue=list;idx=0;known=0;again=[];flipped=false;render()}
-function buildDecks(){var h=$("decks");h.innerHTML="";Object.keys(DECKS).forEach(function(n){var b=document.createElement("button");b.textContent=n+" ("+DECKS[n].length+")";b.setAttribute("aria-pressed",n===deckName);b.onclick=function(){deckName=n;buildDecks();start(DECKS[n].slice())};h.appendChild(b)})}
-function render(){
-var st=$("stage"),total=queue.length;
-$("bar").style.width=(total?Math.round(idx/total*100):0)+"%";
-$("score").textContent="Sei: "+known+" · Revisar: "+again.length;
-if(idx>=total){
-$("pos").textContent="Fim do baralho";
-st.innerHTML='<div class="done"><h2>Baralho concluído</h2><p>Você marcou '+known+' como “Sei” e '+again.length+' para revisar.</p></div>';
-$("rev").disabled=again.length===0;return}
-$("rev").disabled=again.length===0;
-var c=queue[idx];$("pos").textContent="Cartão "+(idx+1)+" de "+total;
-st.innerHTML='<div class="scene"><button class="card'+(flipped?' flip':'')+'" id="card" aria-label="Virar cartão"><div class="face front"><div class="en"></div><div class="hint">Toque para ver o significado</div></div><div class="face back"><div class="pt"></div><p class="ex"></p></div></button></div><div class="act"><button class="again" id="bad">Revisar</button><button class="ok" id="good">Sei</button></div>';
-st.querySelector(".en").textContent=c[0];st.querySelector(".pt").textContent=c[1];st.querySelector(".ex").textContent=c[2];
-$("card").onclick=function(){flipped=!flipped;this.classList.toggle("flip",flipped)};
-$("good").onclick=function(){known++;next()};
-$("bad").onclick=function(){again.push(c);next()};
+/* ============================================================
+   CONFIGURAÇÃO (só precisa mexer aqui UMA vez):
+   1) SHEET_CSV: link da planilha publicada como CSV
+   2) FORM_URL: link do Formulário Google (botão "Publicar um aviso")
+   ============================================================ */
+var SHEET_CSV = "COLE_AQUI_O_LINK_DA_PLANILHA";
+var FORM_URL  = "COLE_AQUI_O_LINK_DO_FORMULARIO";
+
+var POSTS = [], filtro = "todos";
+var $ = function(id){ return document.getElementById(id); };
+
+function parseCSV(txt){
+  var rows = [], row = [], cur = "", q = false;
+  for(var i = 0; i < txt.length; i++){
+    var c = txt[i];
+    if(q){
+      if(c === '"'){ if(txt[i+1] === '"'){ cur += '"'; i++; } else q = false; }
+      else cur += c;
+    } else if(c === '"') q = true;
+    else if(c === ","){ row.push(cur); cur = ""; }
+    else if(c === "\n"){ row.push(cur); rows.push(row); row = []; cur = ""; }
+    else if(c !== "\r") cur += c;
+  }
+  if(cur !== "" || row.length){ row.push(cur); rows.push(row); }
+  return rows;
 }
-function next(){idx++;flipped=false;render()}
-$("shuf").onclick=function(){start(shuffle(DECKS[deckName]))};
-$("rev").onclick=function(){if(again.length)start(again.slice())};
-$("rst").onclick=function(){start(DECKS[deckName].slice())};
-buildDecks();start(DECKS[deckName].slice());
+function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
+function achar(head, nomes){
+  for(var i = 0; i < head.length; i++){
+    var h = norm(head[i]);
+    for(var j = 0; j < nomes.length; j++){ if(h.indexOf(nomes[j]) === 0) return i; }
+  }
+  return -1;
+}
+function carregar(rows){
+  if(rows.length < 2){ POSTS = []; return; }
+  var h = rows[0];
+  var iData = achar(h, ["carimbo","data"]), iTipo = achar(h, ["tipo"]),
+      iTit = achar(h, ["titulo"]), iTxt = achar(h, ["detalhes","texto","descricao"]),
+      iAut = achar(h, ["nome","autor"]);
+  POSTS = rows.slice(1).filter(function(r){ return iTit >= 0 && (r[iTit]||"").trim(); }).map(function(r){
+    return {
+      tipo: norm(r[iTipo]).indexOf("neces") === 0 ? "necessidade" : "aviso",
+      titulo: r[iTit].trim(),
+      texto: iTxt >= 0 ? (r[iTxt]||"").trim() : "",
+      autor: iAut >= 0 ? (r[iAut]||"").trim() : "",
+      data: iData >= 0 ? (r[iData]||"").split(" ")[0] : ""
+    };
+  }).reverse();
+}
+
+function render(){
+  var box = $("lista"); box.textContent = "";
+  var itens = POSTS.filter(function(p){ return filtro === "todos" || p.tipo === filtro; });
+  if(!itens.length){
+    var v = document.createElement("div"); v.className = "vazio"; v.textContent = "Nenhuma publicação por aqui.";
+    box.appendChild(v); return;
+  }
+  itens.forEach(function(p){
+    var el = document.createElement("article"); el.className = "item " + p.tipo;
+    var h = document.createElement("h2"); h.textContent = p.titulo; el.appendChild(h);
+    if(p.texto){ var t = document.createElement("p"); t.textContent = p.texto; el.appendChild(t); }
+    var m = document.createElement("div"); m.className = "meta";
+    var k = document.createElement("span"); k.className = "kind"; k.textContent = p.tipo === "necessidade" ? "Necessidade" : "Aviso";
+    m.appendChild(k);
+    m.appendChild(document.createTextNode((p.autor || p.data) ? " – " + [p.autor, p.data].filter(Boolean).join(", ") : ""));
+    el.appendChild(m); box.appendChild(el);
+  });
+}
+
+document.querySelectorAll("#tabs button").forEach(function(b){
+  b.onclick = function(){
+    filtro = b.getAttribute("data-f");
+    document.querySelectorAll("#tabs button").forEach(function(x){ x.classList.toggle("on", x === b); });
+    render();
+  };
+});
+
+if(FORM_URL.indexOf("https://") === 0){ $("novo").href = FORM_URL; $("novo").hidden = false; }
+
+if(SHEET_CSV.indexOf("https://") !== 0){
+  $("lista").textContent = "O site ainda não foi ligado à planilha de avisos.";
+} else {
+  fetch(SHEET_CSV + (SHEET_CSV.indexOf("?") > -1 ? "&" : "?") + "t=" + Date.now())
+    .then(function(r){ return r.text(); })
+    .then(function(txt){ carregar(parseCSV(txt)); render(); })
+    .catch(function(){ $("lista").textContent = "Não foi possível carregar os avisos agora. Tente de novo em instantes."; });
+}
 </script>
 </body>
 </html>
