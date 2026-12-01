@@ -25,6 +25,9 @@ h1{font:800 2rem/1.1 system-ui,sans-serif;margin:0 0 4px}
 .meta{font:.85rem system-ui,sans-serif;color:var(--mut)}
 .kind{font-weight:700}
 .aviso .kind{color:var(--av)}.necessidade .kind{color:var(--ne)}
+.del{font:600 .8rem system-ui,sans-serif;cursor:pointer;color:#b91c1c;background:transparent;border:1px solid #b91c1c;border-radius:8px;padding:4px 10px;margin-top:10px}
+.rodape{margin-top:28px;text-align:center;font:.8rem system-ui,sans-serif}
+.rodape a{color:var(--mut)}
 .vazio{color:var(--mut);font-family:system-ui,sans-serif;padding:20px 0}
 </style>
 </head>
@@ -39,6 +42,7 @@ h1{font:800 2rem/1.1 system-ui,sans-serif;margin:0 0 4px}
   <button data-f="necessidade">Necessidades</button>
 </div>
 <div id="lista"><div class="vazio">Carregando…</div></div>
+<p class="rodape"><a href="#" id="adm">Administrador</a></p>
 </main>
 
 <script>
@@ -49,8 +53,9 @@ h1{font:800 2rem/1.1 system-ui,sans-serif;margin:0 0 4px}
    ============================================================ */
 var SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRS1_gBwy9UAdTAaeFT8u-GZsvE7UauCCGcYoLYIj3UnbfRoxwxUGRyQ8Ufw9oFU1EFm8LYYzNK6Pzz/pub?gid=1830885759&single=true&output=csv";
 var FORM_URL  = "https://docs.google.com/forms/d/e/1FAIpQLSeojmmQeOtWnAE403qy2MqYwfW9ji8bgJZ0qxycBZPLkTX4jw/viewform";
+var APPS_URL  = "COLE_AQUI_O_LINK_DO_APPS_SCRIPT"; /* só para o modo administrador (apagar avisos) */
 
-var POSTS = [], filtro = "todos";
+var POSTS = [], filtro = "todos", admin = false, senha = "";
 var $ = function(id){ return document.getElementById(id); };
 
 function parseCSV(txt){
@@ -88,7 +93,8 @@ function carregar(rows){
       titulo: r[iTit].trim(),
       texto: iTxt >= 0 ? (r[iTxt]||"").trim() : "",
       autor: iAut >= 0 ? (r[iAut]||"").trim() : "",
-      data: iData >= 0 ? (r[iData]||"").split(" ")[0] : ""
+      data: iData >= 0 ? (r[iData]||"").split(" ")[0] : "",
+      carimbo: iData >= 0 ? (r[iData]||"").trim() : ""
     };
   }).reverse();
 }
@@ -108,9 +114,36 @@ function render(){
     var k = document.createElement("span"); k.className = "kind"; k.textContent = p.tipo === "necessidade" ? "Necessidade" : "Aviso";
     m.appendChild(k);
     m.appendChild(document.createTextNode((p.autor || p.data) ? " – " + [p.autor, p.data].filter(Boolean).join(", ") : ""));
-    el.appendChild(m); box.appendChild(el);
+    el.appendChild(m);
+    if(admin){
+      var d = document.createElement("button"); d.className = "del"; d.textContent = "Apagar";
+      d.onclick = function(){ apagar(p); };
+      el.appendChild(d);
+    }
+    box.appendChild(el);
   });
 }
+
+function apagar(p){
+  if(!confirm("Apagar este aviso?\n\n" + p.titulo)) return;
+  fetch(APPS_URL, { method: "POST", body: JSON.stringify({ senha: senha, carimbo: p.carimbo, titulo: p.titulo }) })
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      if(r.ok){ POSTS = POSTS.filter(function(x){ return x !== p; }); render(); }
+      else if(r.erro === "senha"){ alert("Senha incorreta."); sair(); }
+      else alert("Não foi possível apagar: " + (r.erro || "erro desconhecido"));
+    })
+    .catch(function(){ alert("Não foi possível apagar agora. Tente de novo."); });
+}
+function sair(){ admin = false; senha = ""; $("adm").textContent = "Administrador"; render(); }
+$("adm").onclick = function(e){
+  e.preventDefault();
+  if(admin){ sair(); return; }
+  if(APPS_URL.indexOf("https://") !== 0){ alert("O modo administrador ainda não foi ligado."); return; }
+  var s = prompt("Senha de administrador:");
+  if(!s) return;
+  senha = s; admin = true; $("adm").textContent = "Sair do modo administrador"; render();
+};
 
 document.querySelectorAll("#tabs button").forEach(function(b){
   b.onclick = function(){
